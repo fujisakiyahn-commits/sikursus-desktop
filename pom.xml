@@ -55,4 +55,5 @@
             </snapshots>
         </pluginRepository>
     </pluginRepositories>
+    <name>SIKURSUS_BACKUP_UAS</name>
 </project>

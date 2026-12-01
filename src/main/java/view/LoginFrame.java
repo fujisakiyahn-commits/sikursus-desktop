@@ -39,7 +39,7 @@ public class LoginFrame extends JFrame {
     private void initComponents() {
         setTitle("Login - SIKURSUS Desktop");
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setSize(420, 340);
+        setSize(420, 350); // Disesuaikan sedikit agar tata letak pas
         setLayout(new BorderLayout());
         getContentPane().setBackground(WARNA_BACKGROUND);
 
@@ -95,7 +95,7 @@ public class LoginFrame extends JFrame {
                 BorderFactory.createEmptyBorder(3, 5, 3, 5)));
         panelForm.add(txtUsername, gbc);
 
-        // Password Label & PasswordField
+        // Password Label & PasswordField (Dibungkus panel dengan tombol Toggle / Ikon Mata)
         gbc.gridx = 0; gbc.gridy = 2;
         JLabel lblPass = new JLabel("Password");
         lblPass.setFont(new Font("Segoe UI", Font.PLAIN, 13));
@@ -103,12 +103,35 @@ public class LoginFrame extends JFrame {
         panelForm.add(lblPass, gbc);
 
         gbc.gridx = 0; gbc.gridy = 3;
-        pwdPassword = new JPasswordField(20);
+        pwdPassword = new JPasswordField(17); // Lebar disesuaikan agar muat dengan tombol toggle
         pwdPassword.setFont(new Font("Segoe UI", Font.PLAIN, 13));
         pwdPassword.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(WARNA_SUBJUDUL),
                 BorderFactory.createEmptyBorder(3, 5, 3, 5)));
-        panelForm.add(pwdPassword, gbc);
+        
+        // Panel kombinasi input password dan tombol toggle mata
+        JPanel panelPassWrapper = new JPanel(new BorderLayout(5, 0));
+        panelPassWrapper.setBackground(WARNA_BACKGROUND);
+        panelPassWrapper.add(pwdPassword, BorderLayout.CENTER);
+
+        JToggleButton btnTogglePass = new JToggleButton("👁");
+        btnTogglePass.setMargin(new Insets(2, 6, 2, 6));
+        btnTogglePass.setFocusable(false);
+        btnTogglePass.setToolTipText("Tampilkan/Sembunyikan Password");
+        
+        final char defaultEcho = pwdPassword.getEchoChar();
+        btnTogglePass.addActionListener(e -> {
+            if (btnTogglePass.isSelected()) {
+                pwdPassword.setEchoChar((char) 0); // Tampilkan password
+                btnTogglePass.setText("🙈");
+            } else {
+                pwdPassword.setEchoChar(defaultEcho); // Sembunyikan password
+                btnTogglePass.setText("👁");
+            }
+        });
+        panelPassWrapper.add(btnTogglePass, BorderLayout.EAST);
+
+        panelForm.add(panelPassWrapper, gbc);
 
         panelForm.setAlignmentX(Component.CENTER_ALIGNMENT);
         panelMain.add(panelForm);
